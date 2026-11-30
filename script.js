@@ -188,22 +188,30 @@ function createChevronArrow() {
   return svg;
 }
 
-function appendCollectionCardTitle(title, value) {
+function splitCollaborationTitle(value) {
   const displayTitle = toDisplayTitle(value);
   const collaborationMatch = displayTitle.match(/^(.*?)(\s+\(in collaboration with [^)]+\))$/i);
 
-  if (!collaborationMatch) {
-    title.append(document.createTextNode(displayTitle), createChevronArrow());
+  return collaborationMatch
+    ? { mainTitle: collaborationMatch[1], collaboration: collaborationMatch[2].trim() }
+    : { mainTitle: displayTitle, collaboration: "" };
+}
+
+function appendCollectionCardTitle(title, value) {
+  const { mainTitle: valueTitle, collaboration: collaborationText } = splitCollaborationTitle(value);
+
+  if (!collaborationText) {
+    title.append(document.createTextNode(valueTitle), createChevronArrow());
     return;
   }
 
   const mainTitle = document.createElement("span");
   mainTitle.className = "collection-card-primary-title";
-  mainTitle.textContent = collaborationMatch[1];
+  mainTitle.textContent = valueTitle;
 
   const collaboration = document.createElement("span");
   collaboration.className = "collection-card-collaboration";
-  collaboration.append(document.createTextNode(collaborationMatch[2].trim()), createChevronArrow());
+  collaboration.append(document.createTextNode(collaborationText), createChevronArrow());
 
   title.append(mainTitle, collaboration);
 }
@@ -274,7 +282,20 @@ function renderWorksHeading(activeCategory) {
 
     const title = document.createElement("h1");
     title.id = "works-title";
-    title.textContent = toDisplayTitle(activeCategory.title);
+    title.className = "collection-detail-title";
+
+    const { mainTitle, collaboration } = splitCollaborationTitle(activeCategory.title);
+    const primaryTitle = document.createElement("span");
+    primaryTitle.className = "collection-detail-primary-title";
+    primaryTitle.textContent = mainTitle;
+    title.append(primaryTitle);
+
+    if (collaboration) {
+      const collaborationLine = document.createElement("span");
+      collaborationLine.className = "collection-detail-collaboration";
+      collaborationLine.textContent = collaboration;
+      title.append(collaborationLine);
+    }
 
     worksHeading.append(label, title);
     return;
