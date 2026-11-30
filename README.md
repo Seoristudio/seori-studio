@@ -67,8 +67,8 @@ python3 tools/update_weekly_works.py tools/weekly-works.json --apply
 
 The updater will:
 
-- convert full-size ZIP images to WebP (maximum edge 2400px, quality 95, transparency preserved)
-- keep a source file as-is if its WebP conversion would be larger
+- encode full-size ZIP images as lossless WebP without changing their dimensions or decoded pixels
+- keep a source file as-is if lossless WebP would be larger or its pixel mode is unsupported
 - save full-size images in `assets/images/<collection-id>/`
 - create thumbnail JPGs in `assets/images/thumbs/<collection-id>/`
 - prepend the new collections to `data/works.json`
@@ -87,9 +87,12 @@ preview is approved.
 
 The Home selected works and the Works page both read from `data/works.json`.
 
-Image conversion requires FFmpeg with the `libwebp` encoder. The default dry run
-creates temporary conversions to report output paths and sizes; it does not
-change site files. Images smaller than 2400px are not enlarged.
+Weekly image conversion requires Pillow with WebP support. Install it once with
+`python3 -m pip install -r tools/requirements.txt`. The default dry run creates
+temporary lossless conversions to report output paths and sizes; it does not
+change site files. Original images are never resized. To preserve an intentional
+capitalization such as `LA` or a collaborator handle, set `"preserveTitleCase": true`
+on that manifest item.
 
 To audit existing large images, run the separate dry-run tool:
 

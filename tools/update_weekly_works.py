@@ -19,7 +19,7 @@ import unicodedata
 import zipfile
 from pathlib import Path
 
-from image_optimizer import convert_to_webp, webp_encoder_available
+from image_optimizer import convert_to_webp_lossless, lossless_webp_encoder_available
 
 
 IMAGE_EXTENSIONS = {".png", ".jpg", ".jpeg", ".webp"}
@@ -168,10 +168,15 @@ def build_collection(item: dict, year: int, temp_root: Path, site_root: Path, ap
     if not raw_title or not zip_value:
         raise SystemExit("Each item needs 'title' and 'zip'.")
 
-    title = smart_title_case(raw_title)
+    preserve_title_case = bool(item.get("preserveTitleCase", False))
+    title = unicodedata.normalize("NFC", raw_title).strip()
+    if not preserve_title_case:
+        title = smart_title_case(title)
     collection_id = item.get("id") or slugify(title)
     short_title = item.get("shortTitle") or title.split("—", 1)[0].strip()
-    short_title = smart_title_case(short_title)
+    short_title = unicodedata.normalize("NFC", short_title).strip()
+    if not preserve_title_case:
+        short_title = smart_title_case(short_title)
     prefix = item.get("prefix") or slugify(short_title)
 
     images = extract_images(Path(zip_value).expanduser(), temp_root)
@@ -182,10 +187,16 @@ def build_collection(item: dict, year: int, temp_root: Path, site_root: Path, ap
     image_entries = []
     for index, source in enumerate(images, start=1):
         webp_staging = temp_root / "_webp" / collection_id / f"{prefix}-{index:02d}.webp"
-        convert_to_webp(source, webp_staging)
         source_size = source.stat().st_size
-        webp_size = webp_staging.stat().st_size
-        use_webp = webp_size < source_size
+        try:
+            convert_to_webp_lossless(source, webp_staging)
+            webp_size = webp_staging.stat().st_size
+            use_webp = webp_size < source_size
+            conversion_note = "lossless WebP would be larger" if not use_webp else ""
+        except ValueError as exc:
+            webp_size = source_size
+            use_webp = False
+            conversion_note = str(exc)
         ext = ".webp" if use_webp else (".jpg" if source.suffix.lower() == ".jpeg" else source.suffix.lower())
         image_target = originals_dir / f"{prefix}-{index:02d}{ext}"
         thumb_target = thumbs_dir / f"{prefix}-{index:02d}.jpg"
@@ -198,7 +209,7 @@ def build_collection(item: dict, year: int, temp_root: Path, site_root: Path, ap
             }
         )
         final_size = webp_size if use_webp else source_size
-        action = "convert" if use_webp else "keep source (WebP would be larger)"
+        action = "lossless convert (same dimensions/pixels)" if use_webp else f"keep source ({conversion_note})"
         operations.append(
             f"  {action}: {source.name} -> {rel_original} "
             f"({source_size / 1_000_000:.2f} MB -> {final_size / 1_000_000:.2f} MB)"
@@ -269,8 +280,8 @@ def main() -> int:
     args = parse_args()
     site_root = args.site_root.resolve()
     manifest = load_manifest(args.manifest)
-    if not webp_encoder_available():
-        raise SystemExit("FFmpeg with the libwebp encoder is required for weekly image updates.")
+    if not lossless_webp_encoder_available():
+        raise SystemExit("Pillow with WebP support is required for weekly image updates. Install tools/requirements.txt.")
     year = int(manifest.get("year", DEFAULT_YEAR))
     reverse = manifest.get("displayOrder", "reverse") == "reverse"
     items = list(manifest["items"])

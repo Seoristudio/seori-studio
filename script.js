@@ -79,7 +79,7 @@ function setupHeroDepth() {
 }
 
 async function fetchWorks() {
-  const response = await fetch("data/works.json?v=20261106-image-optimization", {
+  const response = await fetch("data/works.json?v=20261130-weekly-works-auto", {
     cache: "no-store"
   });
 
@@ -188,6 +188,26 @@ function createChevronArrow() {
   return svg;
 }
 
+function appendCollectionCardTitle(title, value) {
+  const displayTitle = toDisplayTitle(value);
+  const collaborationMatch = displayTitle.match(/^(.*?)(\s+\(in collaboration with [^)]+\))$/i);
+
+  if (!collaborationMatch) {
+    title.append(document.createTextNode(displayTitle), createChevronArrow());
+    return;
+  }
+
+  const mainTitle = document.createElement("span");
+  mainTitle.className = "collection-card-primary-title";
+  mainTitle.textContent = collaborationMatch[1];
+
+  const collaboration = document.createElement("span");
+  collaboration.className = "collection-card-collaboration";
+  collaboration.append(document.createTextNode(collaborationMatch[2].trim()), createChevronArrow());
+
+  title.append(mainTitle, collaboration);
+}
+
 function createCollectionCard(category) {
   const link = document.createElement("a");
   link.className = "collection-card";
@@ -207,9 +227,7 @@ function createCollectionCard(category) {
   const title = document.createElement("span");
   title.className = "collection-card-title";
   title.dataset.reveal = "";
-  title.append(document.createTextNode(toDisplayTitle(category.title)));
-
-  title.append(createChevronArrow());
+  appendCollectionCardTitle(title, category.title);
 
   link.append(img, title);
   return link;
@@ -233,9 +251,7 @@ function createArtworkCollectionCard(image, category) {
   const title = document.createElement("span");
   title.className = "collection-card-title";
   title.dataset.reveal = "";
-  title.append(document.createTextNode(toDisplayTitle(image.title)));
-
-  title.append(createChevronArrow());
+  appendCollectionCardTitle(title, image.title);
 
   link.append(img, title);
   return link;

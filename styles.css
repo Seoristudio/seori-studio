@@ -1080,6 +1080,11 @@ h3 {
   text-align: center;
 }
 
+.collection-card-primary-title,
+.collection-card-collaboration {
+  display: block;
+}
+
 .collection-card-arrow {
   display: inline-block;
   width: 9px;

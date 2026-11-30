@@ -1,5 +1,173 @@
 [
   {
+    "id": "keys-to-a-house-in-the-sky",
+    "title": "Keys to a House in the Sky (in collaboration with @a.exot)",
+    "description": "Keys to a House in the Sky works from the Confetti Life project.",
+    "cover": {
+      "path": "assets/images/keys-to-a-house-in-the-sky/keys-to-a-house-in-the-sky-01.webp",
+      "title": "Keys to a House in the Sky (in collaboration with @a.exot)",
+      "alt": "Keys to a House in the Sky (in collaboration with @a.exot) cover artwork from the Confetti Life project."
+    },
+    "images": [
+      {
+        "path": "assets/images/keys-to-a-house-in-the-sky/keys-to-a-house-in-the-sky-01.webp",
+        "title": "Keys to a House in the Sky #1, 2026",
+        "alt": "Keys to a House in the Sky (in collaboration with @a.exot) artwork 1 from the Confetti Life project."
+      },
+      {
+        "path": "assets/images/keys-to-a-house-in-the-sky/keys-to-a-house-in-the-sky-02.webp",
+        "title": "Keys to a House in the Sky #2, 2026",
+        "alt": "Keys to a House in the Sky (in collaboration with @a.exot) artwork 2 from the Confetti Life project."
+      },
+      {
+        "path": "assets/images/keys-to-a-house-in-the-sky/keys-to-a-house-in-the-sky-03.webp",
+        "title": "Keys to a House in the Sky #3, 2026",
+        "alt": "Keys to a House in the Sky (in collaboration with @a.exot) artwork 3 from the Confetti Life project."
+      },
+      {
+        "path": "assets/images/keys-to-a-house-in-the-sky/keys-to-a-house-in-the-sky-04.webp",
+        "title": "Keys to a House in the Sky #4, 2026",
+        "alt": "Keys to a House in the Sky (in collaboration with @a.exot) artwork 4 from the Confetti Life project."
+      },
+      {
+        "path": "assets/images/keys-to-a-house-in-the-sky/keys-to-a-house-in-the-sky-05.webp",
+        "title": "Keys to a House in the Sky #5, 2026",
+        "alt": "Keys to a House in the Sky (in collaboration with @a.exot) artwork 5 from the Confetti Life project."
+      },
+      {
+        "path": "assets/images/keys-to-a-house-in-the-sky/keys-to-a-house-in-the-sky-06.jpg",
+        "title": "Keys to a House in the Sky #6, 2026",
+        "alt": "Keys to a House in the Sky (in collaboration with @a.exot) artwork 6 from the Confetti Life project."
+      }
+    ]
+  },
+  {
+    "id": "demeter-in-la-palms-and-light",
+    "title": "Demeter in LA — Palms and Light (in collaboration with @demeter.yesod)",
+    "description": "Demeter in LA works from the Confetti Life project.",
+    "cover": {
+      "path": "assets/images/demeter-in-la-palms-and-light/demeter-in-la-01.webp",
+      "title": "Demeter in LA — Palms and Light (in collaboration with @demeter.yesod)",
+      "alt": "Demeter in LA — Palms and Light (in collaboration with @demeter.yesod) cover artwork from the Confetti Life project."
+    },
+    "images": [
+      {
+        "path": "assets/images/demeter-in-la-palms-and-light/demeter-in-la-01.webp",
+        "title": "Demeter in LA #1, 2026",
+        "alt": "Demeter in LA — Palms and Light (in collaboration with @demeter.yesod) artwork 1 from the Confetti Life project."
+      },
+      {
+        "path": "assets/images/demeter-in-la-palms-and-light/demeter-in-la-02.jpg",
+        "title": "Demeter in LA #2, 2026",
+        "alt": "Demeter in LA — Palms and Light (in collaboration with @demeter.yesod) artwork 2 from the Confetti Life project."
+      },
+      {
+        "path": "assets/images/demeter-in-la-palms-and-light/demeter-in-la-03.webp",
+        "title": "Demeter in LA #3, 2026",
+        "alt": "Demeter in LA — Palms and Light (in collaboration with @demeter.yesod) artwork 3 from the Confetti Life project."
+      },
+      {
+        "path": "assets/images/demeter-in-la-palms-and-light/demeter-in-la-04.webp",
+        "title": "Demeter in LA #4, 2026",
+        "alt": "Demeter in LA — Palms and Light (in collaboration with @demeter.yesod) artwork 4 from the Confetti Life project."
+      },
+      {
+        "path": "assets/images/demeter-in-la-palms-and-light/demeter-in-la-05.webp",
+        "title": "Demeter in LA #5, 2026",
+        "alt": "Demeter in LA — Palms and Light (in collaboration with @demeter.yesod) artwork 5 from the Confetti Life project."
+      },
+      {
+        "path": "assets/images/demeter-in-la-palms-and-light/demeter-in-la-06.webp",
+        "title": "Demeter in LA #6, 2026",
+        "alt": "Demeter in LA — Palms and Light (in collaboration with @demeter.yesod) artwork 6 from the Confetti Life project."
+      }
+    ]
+  },
+  {
+    "id": "zest-for-winter",
+    "title": "Zest for Winter",
+    "description": "Zest for Winter works from the Confetti Life project.",
+    "cover": {
+      "path": "assets/images/zest-for-winter/zest-for-winter-01.webp",
+      "title": "Zest for Winter",
+      "alt": "Zest for Winter cover artwork from the Confetti Life project."
+    },
+    "images": [
+      {
+        "path": "assets/images/zest-for-winter/zest-for-winter-01.webp",
+        "title": "Zest for Winter #1, 2026",
+        "alt": "Zest for Winter artwork 1 from the Confetti Life project."
+      },
+      {
+        "path": "assets/images/zest-for-winter/zest-for-winter-02.webp",
+        "title": "Zest for Winter #2, 2026",
+        "alt": "Zest for Winter artwork 2 from the Confetti Life project."
+      },
+      {
+        "path": "assets/images/zest-for-winter/zest-for-winter-03.webp",
+        "title": "Zest for Winter #3, 2026",
+        "alt": "Zest for Winter artwork 3 from the Confetti Life project."
+      },
+      {
+        "path": "assets/images/zest-for-winter/zest-for-winter-04.jpg",
+        "title": "Zest for Winter #4, 2026",
+        "alt": "Zest for Winter artwork 4 from the Confetti Life project."
+      },
+      {
+        "path": "assets/images/zest-for-winter/zest-for-winter-05.webp",
+        "title": "Zest for Winter #5, 2026",
+        "alt": "Zest for Winter artwork 5 from the Confetti Life project."
+      },
+      {
+        "path": "assets/images/zest-for-winter/zest-for-winter-06.webp",
+        "title": "Zest for Winter #6, 2026",
+        "alt": "Zest for Winter artwork 6 from the Confetti Life project."
+      }
+    ]
+  },
+  {
+    "id": "seoul-what-ive-seen-lately",
+    "title": "Seoul — What I’ve Seen Lately",
+    "description": "Seoul works from the Confetti Life project.",
+    "cover": {
+      "path": "assets/images/seoul-what-ive-seen-lately/seoul-what-ive-seen-lately-01.webp",
+      "title": "Seoul — What I’ve Seen Lately",
+      "alt": "Seoul — What I’ve Seen Lately cover artwork from the Confetti Life project."
+    },
+    "images": [
+      {
+        "path": "assets/images/seoul-what-ive-seen-lately/seoul-what-ive-seen-lately-01.webp",
+        "title": "Seoul #1, 2026",
+        "alt": "Seoul — What I’ve Seen Lately artwork 1 from the Confetti Life project."
+      },
+      {
+        "path": "assets/images/seoul-what-ive-seen-lately/seoul-what-ive-seen-lately-02.webp",
+        "title": "Seoul #2, 2026",
+        "alt": "Seoul — What I’ve Seen Lately artwork 2 from the Confetti Life project."
+      },
+      {
+        "path": "assets/images/seoul-what-ive-seen-lately/seoul-what-ive-seen-lately-03.webp",
+        "title": "Seoul #3, 2026",
+        "alt": "Seoul — What I’ve Seen Lately artwork 3 from the Confetti Life project."
+      },
+      {
+        "path": "assets/images/seoul-what-ive-seen-lately/seoul-what-ive-seen-lately-04.webp",
+        "title": "Seoul #4, 2026",
+        "alt": "Seoul — What I’ve Seen Lately artwork 4 from the Confetti Life project."
+      },
+      {
+        "path": "assets/images/seoul-what-ive-seen-lately/seoul-what-ive-seen-lately-05.webp",
+        "title": "Seoul #5, 2026",
+        "alt": "Seoul — What I’ve Seen Lately artwork 5 from the Confetti Life project."
+      },
+      {
+        "path": "assets/images/seoul-what-ive-seen-lately/seoul-what-ive-seen-lately-06.webp",
+        "title": "Seoul #6, 2026",
+        "alt": "Seoul — What I’ve Seen Lately artwork 6 from the Confetti Life project."
+      }
+    ]
+  },
+  {
     "id": "a-dose-of-daydream",
     "title": "A Dose of Daydream",
     "description": "A Dose of Daydream works from the Confetti Life project.",
